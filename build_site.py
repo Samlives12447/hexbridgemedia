@@ -24,10 +24,22 @@ MEDIA = HERE.parent
 CB = MEDIA / "Colouring Books"
 FQ = MEDIA / "Fact and Quiz Books"
 EP = MEDIA / "YouTube Shorts" / "episodes"
+WB = MEDIA / "Wildlife Books/Book 1 - Animals of England"
 CHANNEL = "https://www.youtube.com/@HexbridgeMedia"
 e = html.escape
 
 FACT_BOOKS = [
+    dict(t="The Neighbours", who="Families, 8+", aud="family", status="out",
+         img=WB / "cover/front.png", q="The Neighbours Hextall",
+         buy=[("Amazon UK", "https://www.amazon.co.uk/dp/B0HS5626T6"), ("Amazon US", "https://www.amazon.com/dp/B0HS5626T6")],
+         blurb="An unreasonably interesting guide to the animals of England: 43 animals and 44 everyday birds, a map for every one, all 48 counties, life-size footprints and a month-by-month wildlife year, illustrated with hand-tinted engravings by Thomas Bewick.",
+         facts=["The fox on your street moved into town in the 1930s.",
+                "There are scorpions living in a dockyard wall in Kent.",
+                "England has about three field voles for every person in London."],
+         deeper=[("The Mammal Society", "https://www.mammal.org.uk/"),
+                 ("RSPB: birds and wildlife", "https://www.rspb.org.uk/birds-and-wildlife"),
+                 ("NBN Atlas: where everything's been seen", "https://nbnatlas.org/"),
+                 ("BTO: British Trust for Ornithology", "https://www.bto.org/")]),
     dict(t="The Most Extreme Things in the Universe", who="Ages 8–12", aud="kids", status="soon",
          img=FQ / "01 The Most Extreme Things in the Universe/cover/cover_front_preview.jpg", q="Most Extreme Things in the Universe Hextall",
          blurb="The hottest, coldest, fastest, deepest, loudest and rarest things ever found, starting in your kitchen and finishing at the edge of the universe. Every number wears a stamp saying how far to trust it.",
@@ -687,7 +699,7 @@ if __name__ == "__main__":
     for b in FACT_BOOKS:
         src, (w, h) = thumb(b["img"], slug(b["t"]), 600)
         books.append(dict(kind="fact", t=b["t"], who=b["who"], aud=b["aud"], status=b["status"], src=src, w=w, h=h,
-                          blurb=b["blurb"], facts=b["facts"], deeper=b["deeper"], buy=amazon(b["q"])))
+                          blurb=b["blurb"], facts=b["facts"], deeper=b["deeper"], buy=b.get("buy") or amazon(b["q"])))
     for t, who, aud, img, q, status, line in COLOUR:
         src, (w, h) = thumb(img, slug(t), 480)
         books.append(dict(kind="colour", t=t, who=who, aud=aud, status=status, src=src, w=w, h=h,
