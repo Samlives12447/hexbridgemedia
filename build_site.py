@@ -77,11 +77,32 @@ FACT_BOOKS = [
                 "Wild tomatoes come from South America, not Italy."],
          deeper=[("Food Standards Agency", "https://www.food.gov.uk/")]),
 ]
+A = CB / "Amazon Colouring Books for Adults/covers"
 K = CB / "Amazon Colouring Books for Kids/covers"
 # (title, who, audience, cover, amazon search, status, one-line description from the book's own cover/listing)
 COLOUR = [
     ("The History of Christmas", "Ages 6–10", "kids", K / "05-history-of-christmas/cover_front_preview.jpg", "History of Christmas Coloring Book Hextall", "out",
      "Colour your way through where our Christmas traditions came from."),
+    ("Henhouse Heroes", "Ages 3–6", "kids", K / "02-henhouse-heroes/cover_front_preview.jpg", "Henhouse Heroes Hextall", "out",
+     "A chicken colouring book with a fun fact on every picture."),
+    ("Geometric Mandala", "Grown-ups", "adults", A / "01-hex-mandalas/hex_cover_front_preview.jpg", "Geometric Mandala Coloring Book Hextall", "out",
+     "45 calming hexagon mandalas, from bold and easy to detailed."),
+    ("Deep Sea Explorers", "Ages 3–6", "kids", K / "03-deep-sea-explorers/cover_front_preview.jpg", "Deep Sea Explorers Hextall", "soon",
+     "An ocean colouring book for little explorers."),
+    ("Fastest Things on Earth", "Ages 4–8", "kids", K / "04-fastest-things/cover_front_preview.jpg", "Fastest Things on Earth Coloring Book Hextall", "soon",
+     "Speedy animals and machines to colour in."),
+    ("Stained Glass", "Grown-ups", "adults", A / "04-stained-glass/cover_front_preview.jpg", "Stained Glass Coloring Book Hextall", "soon",
+     "Stained-glass designs that glow once they're coloured."),
+    ("Moroccan Star Patterns", "Grown-ups", "adults", A / "03-moroccan-star-patterns/cover_front_preview.jpg", "Moroccan Star Patterns Coloring Book Hextall", "soon",
+     "Interlocking star patterns in the Moroccan tradition."),
+    ("Sacred Geometry", "Grown-ups", "adults", A / "05-sacred-geometry/cover_front_preview.jpg", "Sacred Geometry Coloring Book Hextall", "soon",
+     "Circles, stars and symmetry to colour slowly."),
+    ("Kaleidoscope", "Grown-ups", "adults", A / "06-kaleidoscope/cover_front_preview.jpg", "Kaleidoscope Coloring Book Hextall", "soon",
+     "Mirror-image kaleidoscope patterns."),
+    ("Patchwork Quilt", "Grown-ups", "adults", A / "07-patchwork-quilts/cover_front_preview.jpg", "Patchwork Quilt Coloring Book Hextall", "soon",
+     "Quilt blocks to colour, square by square."),
+    ("Bold & Easy Mandala", "Grown-ups", "adults", A / "02-bold-easy-mandalas/cover_front_preview.jpg", "Bold Easy Mandala Coloring Book Hextall", "soon",
+     "Big, bold mandalas with no tiny fiddly bits."),
 ]
 VIDEOS = [
     dict(id="9H3uEBkJVLY", t="Oxfordshire was hotter than the Sun", cover=EP / "ep001-hotter-than-the-sun/05_thumbnail/ep001_short_cover.png",
@@ -328,7 +349,8 @@ section{padding:110px 0 30px;position:relative}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}}
 .done h3{font-size:clamp(40px,6vw,60px);margin:10px 0 8px}
 .qside .barrybig{width:120px;height:240px;color:var(--ink);margin:28px 0 0 8px;transform-origin:50% 100%}
-.qside .bubble{display:block;font-size:15px;font-weight:600;color:#3d3d52;margin-top:18px;min-height:1.4em}
+.qside .bubble{position:relative;display:inline-block;background:var(--amber);border:2.5px solid var(--ink);border-radius:16px;padding:10px 16px;font-family:var(--hand);font-size:26px;line-height:1.1;margin-top:18px;max-width:300px}
+.qside .bubble::after{content:'';position:absolute;left:34px;bottom:-14px;width:20px;height:20px;background:var(--amber);border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
 .wiggle{animation:wig .6s var(--ease)}@keyframes wig{25%{transform:rotate(-8deg)}50%{transform:rotate(7deg) translateY(-8px)}75%{transform:rotate(-3deg)}}
 @media(max-width:900px){.qside .barrybig{display:none}}
 /* books */
@@ -373,10 +395,9 @@ section{padding:110px 0 30px;position:relative}
 /* how we check */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
-.step{position:relative;border-top:2px solid var(--ink);padding:22px 4px 0}
-.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--orange);margin-bottom:14px}
+.step{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:var(--r);padding:28px 26px 26px;box-shadow:6px 6px 0 var(--ink)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;left:22px;width:44px;height:44px;border-radius:50%;background:var(--amber);border:2.5px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:24px}
 .step h3{font-size:30px;margin:8px 0 8px}.step p{margin:0;color:#3d3d52}
-.labels{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.labels b{flex-basis:100%;font-size:12px;letter-spacing:.16em;color:var(--orange)}.labels span{padding-left:12px;border-left:2px solid var(--ink)}
 .stamps{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;align-items:center}
 .stamps .stamp{font-size:15px;opacity:0}
 .stamps.in .stamp{animation:slam .5s var(--ease) forwards}
@@ -485,6 +506,7 @@ JS = r"""
     var vd = $('.verdict', card); vd.textContent = ok ? 'Correct!' : 'Not quite!'; vd.className = 'verdict ' + (ok ? 'ok' : 'no');
     $('.why', card).textContent = q.w;
     $('.src', card).textContent = 'From: ' + q.f;
+    var st = $('.bigstamp', card); st.textContent = q.a ? 'TRUE' : 'FALSE'; st.style.color = q.a ? 'var(--green)' : 'var(--orange)';
     $('.next', card).textContent = qi === QUIZ.length - 1 ? 'See my score' : 'Next question →';
     card.classList.add('answered');
     say((ok ? cheers : groans)[qi % 4]);
@@ -494,7 +516,7 @@ JS = r"""
   $('.qbtns .f', card).onclick = function(){ answer(false); };
   $('.next', card).onclick = function(){
     if (qi < QUIZ.length - 1){ qi++; show(); return; }
-    var msg = score === QUIZ.length ? 'Perfect score.' : score >= 6 ? 'Seriously impressive.' : score >= 4 ? 'Not bad at all!' : 'The world is weirder than you thought, eh?';
+    var msg = score === QUIZ.length ? 'Perfect score. Are you secretly Barry?' : score >= 6 ? 'Seriously impressive.' : score >= 4 ? 'Not bad at all!' : 'The world is weirder than you thought, eh?';
     $('.qinner', card).innerHTML = '<div class="done"><div class="qtop"><span>Final score</span></div><h3>' + score + ' out of ' + QUIZ.length + '</h3><p class="why">' + msg + ' Every one of those came from our books and videos, and there are hundreds more inside.</p><div class="cta" style="margin-top:22px"><a class="btn" href="#books">Find the books</a><button class="btn alt" id="again">Play again</button></div></div>';
     say(score >= 6 ? 'Told you it was weird.' : 'Have another go!');
     $('#again').onclick = function(){ location.hash = ''; location.reload(); };
@@ -581,7 +603,13 @@ PAGE = """<!doctype html>
     <div class="proof"><span><i></i>%NBOOKS% books</span><span><i></i>%NVIDS% videos</span><span><i></i>Ages 3 to 103</span></div>
   </div>
   <div class="stage" aria-label="Some of our books">
+    <div class="layer" data-depth="-28"><span class="float f1">%HEX%</span><span class="float f4">%HEX%</span></div>
+    <div class="layer" data-depth="-12"><span class="float f2">%HEX%</span><span class="float f3">%HEX%</span></div>
     <div class="layer" data-depth="16"><div class="fan">%FAN%</div></div>
+    <div class="layer" data-depth="30" aria-hidden="true">
+      <span class="stamp s1">Measured</span><span class="stamp s2">Checked twice</span>
+      <span class="note">%BARRY%<span>Barry, 1.8 m<br>(for scale)</span></span>
+    </div>
   </div>
 </div></header>
 
@@ -590,22 +618,24 @@ PAGE = """<!doctype html>
 <main>
 <section id="quiz"><div class="wrap quizbox">
   <div class="qside reveal">
-    <p class="kicker">Quick game</p>
+    <p class="kicker">%HEXS% Quick game</p>
     <h2>True or <span class="mark">false?</span></h2>
-    <p class="lede">Eight real facts from our books and videos. Most people get about half.</p>
-    <div class="bubble" id="bubble" aria-live="polite">Pick True or False to start.</div>
+    <p class="lede">Eight real facts from our books and videos. Most people get about half. Can you beat Barry?</p>
+    <div class="bubble" id="bubble" aria-live="polite">Go on, have a go!</div><br>
+    <svg class="barrybig" viewBox="0 0 60 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="16" r="11"/><path d="M30 27v44M30 71l-14 40M30 71l14 40M30 40l-18 18M30 40l20-18"/></g><circle cx="26" cy="14" r="1.6" fill="currentColor"/><circle cx="34" cy="14" r="1.6" fill="currentColor"/><path d="M25 20q5 4 10 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   </div>
   <div class="card reveal" id="qcard" aria-live="polite"><div class="qinner">
     <div class="qtop"><span class="qn"></span><span class="dots"></span></div>
     <p class="qtext"></p>
     <div class="qbtns"><button class="btn t">True</button><button class="btn f">False</button></div>
     <div class="reveal-a"><p class="verdict"></p><p class="why"></p><p class="src"></p><button class="btn amber next"></button></div>
+    <span class="stamp bigstamp" aria-hidden="true"></span>
   </div></div>
 </div></section>
 
 <section id="books"><div class="wrap">
   <div class="sechead">
-    <div><p class="kicker">Read, play, colour</p><h2>The books</h2>
+    <div><p class="kicker">%HEXS% Read, play, colour</p><h2>The books</h2>
     <p class="lede">Fact books for curious kids, quiz books that get the whole family arguing, and colouring books for every age. Tap a book to look inside.</p></div>
     <div class="chips" role="group" aria-label="Filter books">
       <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="fact" aria-pressed="false">Fact &amp; quiz</button><button class="chip" data-f="colour" aria-pressed="false">Colouring</button><button class="chip" data-f="kids" aria-pressed="false">Kids</button><button class="chip" data-f="family" aria-pressed="false">Families</button><button class="chip" data-f="adults" aria-pressed="false">Grown-ups</button>
@@ -616,7 +646,7 @@ PAGE = """<!doctype html>
 
 <section id="watch"><div class="wrap">
   <div class="sechead">
-    <div><p class="kicker">Watch</p><h2>Two-minute science</h2>
+    <div><p class="kicker">%HEXS% Watch</p><h2>Two-minute science</h2>
     <p class="lede">Hand-made cartoon Shorts about the hottest, fastest, oldest and furthest things there are. Press play right here, then see the facts and sources behind each one.</p></div>
     <div class="railnav"><button data-dir="-1" aria-label="Scroll videos left">←</button><button data-dir="1" aria-label="Scroll videos right">→</button></div>
   </div>
@@ -625,19 +655,19 @@ PAGE = """<!doctype html>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="sechead"><div><p class="kicker">No made-up facts</p><h2>How we check</h2>
+  <div class="sechead"><div><p class="kicker">%HEXS% No made-up facts</p><h2>How we check</h2>
   <p class="lede">The internet is full of “facts” that aren't. Here's what every number goes through before it goes in a book or a video.</p></div></div>
   <div class="steps">
     <div class="step reveal"><h3>Two sources</h3><p>Every figure needs two independent sources, ideally the people who measured it: NASA, the Met Office, CERN, museums and journals.</p></div>
     <div class="step reveal" style="--d:100ms"><h3>A fact hunt</h3><p>Each book and video then gets a separate audit whose only job is to find mistakes. It always finds some, and we fix them.</p></div>
     <div class="step reveal" style="--d:200ms"><h3>Honest labels</h3><p>We say whether a number was measured, estimated or argued about, and we date records, because records get broken.</p></div>
   </div>
-  <p class="labels"><b>The labels you'll see in the books</b><span>Measured</span><span>Estimate</span><span>Disputed</span><span>Checked Nov 2026</span></p>
+  <div class="stamps" aria-hidden="true"><span class="stamp" style="color:var(--green)">Measured</span><span class="stamp" style="color:#c48a00">Estimate</span><span class="stamp" style="color:var(--orange)">Disputed</span><span class="stamp" style="color:#2a6fd6">Checked Nov 2026</span><span class="hand">← you'll see these in the books</span></div>
   <p class="lede">Spotted something wrong? Tell us in a comment on any video. We'll fix it and say so.</p>
 </div></section>
 
 <section id="learn"><div class="wrap">
-  <div class="sechead"><div><p class="kicker">Keep exploring</p><h2>Where we go to learn</h2>
+  <div class="sechead"><div><p class="kicker">%HEXS% Keep exploring</p><h2>Where we go to learn</h2>
   <p class="lede">Free, trustworthy places to keep finding things out, for curious kids and curious grown-ups.</p></div></div>
   <div class="learngrid">%LEARN%</div>
 </div></section>
@@ -684,7 +714,7 @@ if __name__ == "__main__":
         vids.append(dict(id=v["id"], t=v["t"], facts=v["facts"], deeper=v["deeper"], src=src, w=w, h=h))
 
     # hero fan: 5 covers dealt like cards
-    fan_pick = ["The Most Extreme Things in the Universe", "Britain's Weirdest Wildlife", "The Neighbours",
+    fan_pick = ["The Most Extreme Things in the Universe", "Britain's Weirdest Wildlife", "Henhouse Heroes",
                 "Grandparents vs Grandkids", "The Food Lover's Quiz Book"]
     pose = [(-16, -150, 30), (-8, -75, 0), (0, 0, -12), (8, 75, 0), (16, 150, 30)]
     fan = ""
