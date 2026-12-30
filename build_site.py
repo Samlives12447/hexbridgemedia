@@ -35,9 +35,9 @@ GAMES = [
          facts=[("Type", "Action roguelite, one player"), ("Status", "In development"), ("Runs on", "Mac, for now"), ("Controls", "Keyboard and mouse, or a PS5 controller"), ("Length", "Eight stages, three bosses")],
          shots=[("fox-boss8-paws", "The Fox's room, and the Fox's paw"), ("fox-thorn-strike1", "Dolores in the thorn garden"), ("fox-chapel-special0", "The chapel"), ("fox-boss3-cross", "The yard, home of the first boss"), ("fox-boss6-sweep", "The Badger")]),
     dict(slug="theyre-coming", name="They're Coming", art="coming-home", alt="A lamplit living room in They're Coming, with the curtains still open", play=False, stage="coming-home",
-         kind="Survival horror", line="Keep your family alive through a week of zombies.",
+         kind="Survival horror", line="The monsters have come out. Keep your children safe until morning.",
          about=["You're the dad. By day you feed everyone, plant the garden, mend what broke and walk to the neighbours' houses to see what's left in the cupboards. You need to be home before the light goes.",
-                "By night you board up the windows and listen. There are ten kinds of creature besides the zombies, and which ones turn up changes as the week goes on."],
+                "By night you board up the windows and listen. The first one at the window is somebody you know. After that it isn't people. There are ten kinds of monster, and which ones turn up changes as the week goes on."],
          facts=[("Type", "Survival horror, one player"), ("Status", "In development. The title may change"), ("Runs on", "Mac, for now"), ("Story", "Friday night to the Monday after next"), ("Suits", "Teenagers and adults")],
          shots=[("coming-smash", "Something comes through the window"), ("coming-d3-morning-house", "The family on Sunday morning"), ("coming-d3-trip-street", "Out on the street for supplies"), ("coming-d3-morning-garden", "The back garden"), ("coming-d6-trip-shop", "The corner shop, after dark")]),
 ]
